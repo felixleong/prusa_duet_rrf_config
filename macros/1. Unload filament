@@ -1,0 +1,5 @@
+; Unload filament
+
+T0
+G1 E-5 F2400
+G1 E-100 F2100

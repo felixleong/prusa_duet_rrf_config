@@ -1,0 +1,2 @@
+M84          ; Stop idle hold (i.e. release motor locking)
+M564 S0 H0   ; Disable axis limits

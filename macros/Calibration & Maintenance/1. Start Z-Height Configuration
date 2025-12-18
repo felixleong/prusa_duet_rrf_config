@@ -1,0 +1,5 @@
+M561         ; Cancel mesh compensation
+M84          ; Stop idle hold (i.e. release motor locking)
+M564 S0 H0   ; Disable axis limits
+G28 XY       ; Home X and Y
+G1 X125 Y105 ; Go to middle of bed to prepare our testing

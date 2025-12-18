@@ -1,0 +1,14 @@
+var attempts=0
+var threshold=10
+var probeTotal = 0
+while var.attempts < var.threshold
+   echo "(II) Attempt ", var.attempts, " Height: ", move.axes[2].userPosition
+   
+   G1 Z5
+   G30 S-1
+
+   set var.attempts = var.attempts + 1
+   set var.probeTotal = var.probeTotal + move.axes[2].userPosition
+
+G1 Z5
+echo "(II) Averaged probe distance: ", var.probeTotal/var.threshold
