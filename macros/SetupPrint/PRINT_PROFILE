@@ -1,0 +1,46 @@
+var message = ""
+
+echo "(II) PRINT_PROFILE Parameters:", param.F, param.T
+echo "(II) Extruder filament",  move.extruders[0].filament
+; Check that parameters properly set
+if !(exists(param.F) && exists(param.T))
+  set var.message = "Insufficient parameters"
+  M291 P{var.message} R"!! ERROR !! Insufficient parameters" S1
+  abort {var.message}
+
+; Check that our printer already set a loaded filament
+if move.extruders[0].filament == ""
+  set var.message = "No filament configured"
+  M291 P{var.message} R"!! ERROR !! No filament configured" S1
+  abort {var.message}
+
+; Check that the filament used in the slicer matches what we loaded in the printer
+if move.extruders[0].filament != {param.F}
+  set var.message = "Mismatched filament profile - job requires " ^ {param.F}
+  M291 P{var.message} R"!! ERROR !! Mismatched filament profile" S1
+  abort {var.message}
+
+; Ensure correct bed type is used
+if {param.F} == "ABS" || {param.F} == "TPU"
+  if {param.T} != "High Temp Plate"
+    set var.message = "Mismatched bed type - job requires Smooth High Temp Plate"
+    M291 P{var.message} R"!! ERROR !! Mismatched bed type" S1
+    abort {var.message}
+
+;----------------------
+; Additional operations
+;----------------------
+; Set Z-offset depending on the plate
+var z_offset = 0
+if {param.T} == "High Temp Plate"
+  set var.z_offset = 0.055
+elif {param.T} == "Cool Plate"
+  set var.z_offset = 0.00
+elif {param.T} == "Textured PEI Plate"
+  set var.z_offset = 0.03
+
+; Adjust generic Z-offset based on filament
+if {param.F} == "PETG"
+  set var.z_offset = var.z_offset + 0.02
+
+M290 R0 S{var.z_offset}

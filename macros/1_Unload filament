@@ -1,0 +1,8 @@
+; Unload filament
+; Ensure that tool 0 needs to be heated and at 220
+T0 ; switch to tool 0
+if heat.heaters[1].state != "active" || heat.heaters[1].current < 220
+    M703
+
+G1 E-5 F2400
+G1 E-100 F2100

@@ -1,6 +1,6 @@
-RepRapFirmware height map file v2 generated at 2025-12-18 12:58, min error -0.144, max error 0.402, mean 0.058, deviation 0.158
+RepRapFirmware height map file v2 generated at 2026-03-15 08:07, min error -0.068, max error 0.084, mean 0.011, deviation 0.038
 axis0,axis1,min0,max0,min1,max1,radius,spacing0,spacing1,num0,num1
-X,Y,25.00,245.00,48.66,161.31,-1.00,109.99,56.32,3,3
- -0.060, -0.144,  0.402
-  0.048, -0.075,  0.190
-  0.083, -0.049,  0.130
+X,Y,73.30,176.70,53.30,156.70,-1.00,51.69,51.69,3,3
+ -0.012, -0.068,  0.024
+  0.034,  0.022,  0.010
+ -0.005,  0.015,  0.084

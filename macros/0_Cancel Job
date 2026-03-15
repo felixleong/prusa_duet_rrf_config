@@ -1,0 +1,3 @@
+M25      ; Pause SD print
+G4 P4000 ; Pause 4 seconds
+M0       ; Stop

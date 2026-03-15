@@ -21,15 +21,15 @@ M569 P2 S0                                         ; physical drive 2 goes forwa
 M569 P3 S0                                         ; physical drive 3 goes forwards
 M584 X0 Y1 Z2 E3                                   ; set drive mapping
 M350 X16 Y16 Z16 E16 I1                            ; configure microstepping with interpolation
-M92 X100.00 Y100.25 Z400.00 E415                   ; set steps per mm
+M92 X100.20 Y99.8 Z398.8 E425                     ; set steps per mm
 M566 X600.00 Y600.00 Z48.00 E300.00                ; set maximum instantaneous speed changes (mm/min)
 M203 X12000.00 Y12000.00 Z720.00 E7200.00          ; set maximum speeds (mm/min) (from Prusa Firmware)
-M201 X1000.00 Y1000.00 Z200.00 E5000.00            ; set accelerations (mm/s^2) (from Prusa Firmware)
-M906 X540 Y540 Z750 E640 I30                       ; set motor currents (mA) and motor idle factor in per cent (from Prusa Firmware, power mode - tuned higher)
+M201 X2000.00 Y2000.00 Z200.00 E5000.00            ; set accelerations (mm/s^2) (from Prusa Firmware)
+M906 X540 Y540 Z650 E550 I30                       ; set motor currents (mA) and motor idle factor in per cent (from Prusa Firmware, power mode - tuned higher)
 M84 S30                                            ; Set idle timeout
 
 ; Axis Limits
-M208 X0 Y-2 Z0.15 S1                               ; set axis minima
+M208 X-2 Y-2 Z0.15 S1                              ; set axis minima
 M208 X250 Y210 Z200 S0                             ; set axis maxima
 
 ; Endstops
@@ -47,10 +47,10 @@ M581 T8 P1 S0 R1                                   ; define trigger for filament
 ;M558 P5 C"zprobe.in" H1 F1000 T6000 A3                    ; set Z probe type to unmodulated and the dive height + speeds
 ;M308 S2 P"e1temp" A"Pinda V2" Y"thermistor" T100000 B3950 ; Prusa PindaV2 Thermistor
 M950 S0 C"exp.heater3"                             ; Clone BLTouch - output pin
-M558 P9 C"^zprobe.in" H5 R0.2 A5 B1 F300:240 T7200 ; Clone BLTouch Z probe
-M557 X25:245 Y5:200 P5:4                           ; MK52 (new bed) - Define mesh grid for probing
+M558 P9 C"^zprobe.in" H5 R0.2 A5 B1 F450:360 T7200 ; Clone BLTouch Z probe
+M557 X25:245 Y5:200 P4:3                           ; MK52 (new bed) - Define mesh grid for probing
 M376 H5                                            ; Fade height 5mm
-G31 P25 X23 Y4 Z0.94                               ; set Z probe trigger value, offset and trigger height 
+G31 P25 X23 Y4 Z0.73                               ; set Z probe trigger value, offset and trigger height
 
 ; Heaters
 M308 S0 P"bedtemp" Y"thermistor" T100000 B4138     ; configure sensor 0 as thermistor on pin bedtemp
@@ -74,7 +74,7 @@ M106 P1 C"Tool" S1 H1 T45                          ; set fan 1 name and value. T
 
 ; Tools
 M563 P0 D0 H1 F0                                   ; define tool 0
-G10 P0 X0 Y0 Z0                                    ; set tool 0 axis offsets
+G10 P0 X0 Y0 Z0                                 ; set tool 0 axis offsets
 G10 P0 R0 S0                                       ; set initial tool 0 active and standby temperatures to 0C
 T0                                                 ; Switch to tool 0
 
@@ -95,4 +95,6 @@ M207 S0.3 F2400 T2400 Z0.4
 M556 S1 X-0.0026487
 
 ; Input shaping
-M593 F46.7 S0.234
+; - Actual measurement - (X-Axis) 35.6, (Y-Axis) 45-ish (can't recall)
+; 2026-03-13
+M593 P"mzv" F33.9 S0.08

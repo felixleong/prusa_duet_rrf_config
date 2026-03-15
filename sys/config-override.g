@@ -1,8 +1,8 @@
-; config-override.g file generated in response to M500 at 2025-11-16 17:47
+; config-override.g file generated in response to M500 at 2026-02-20 13:03
 ; This is a system-generated file - do not edit
 ; Heater model parameters
 M307 H0 R0.307 K0.283:0.000 D8.47 E1.35 S1.00 B0
-M307 H1 R4.923 K0.614:0.000 D4.80 E1.35 S1.00 B0 V23.9
+M307 H1 R3.174 K0.464:0.000 D4.21 E1.35 S1.00 B0 V24.0
 ; Workplace coordinates
 G10 L2 P1 X0.00 Y0.00 Z0.00
 G10 L2 P2 X0.00 Y0.00 Z0.00

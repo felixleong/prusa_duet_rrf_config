@@ -1,8 +1,0 @@
-; Load filament
-
-T0
-G1 E10 F180
-G1 E50 F420
-;M84 E0:1		; turn extruder motors off so the user can feed by hand (Bowden setup?)
-
-M300 S600 P400 ; Beep to inform

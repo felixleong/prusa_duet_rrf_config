@@ -1,0 +1,66 @@
+; Variables
+var message = ""
+
+;---------------------------------
+; Parameter validation (mandatory)
+;---------------------------------
+; Check that parameters properly set
+; Extruder (E) and bed temp (B)
+if !(exists(param.E) && exists(param.B))
+  set var.message = "Insufficient parameters - Temperature"
+  M291 P{var.message} R"!! ERROR !! Insufficient parameters" S1
+  abort {var.message}
+
+; Filament type (F) and plate (T)
+if !(exists(param.F) && exists(param.T))
+  set var.message = "Insufficient parameters - Filament and plate"
+  M291 P{var.message} R"!! ERROR !! Insufficient parameters" S1
+  abort {var.message}
+
+echo "(II) PRINT_START Param:", param.E, param.B, param.F, param.T, param.C
+
+;-----------------------
+; Printing Start Routine
+;-----------------------
+G90                                                     ; use absolute coordinates
+M83                                                     ; extruder relative mode
+
+; Check whether printer filament matches
+M98 P"/macros/SetupPrint/PRINT_PROFILE" F{param.F} T{param.T}
+
+; First phase heating routine - Stabilize heating conditions for stable bed probing
+M190 S{min(80, param.B)}                                ; heat up bed to bed temp (at least to 80C, which won't cool as quickly during probe)
+M104 S180                                               ; heat up the nozzle first (to warm up PINDA gently & filament retraction)
+echo "(II) Probing in 2 minutes…"
+G4 S120                                                 ; Heat soak for 2 minutes
+
+; Set probing mesh
+if exists(param.C)
+  M98 P"/macros/SetupPrint/SET_PROBE_MESH" C{param.C}
+else
+  M98 P"/macros/SetupPrint/SET_PROBE_MESH"
+
+; Bed probing routine
+G28                                                     ; Home printer
+G32                                                     ; Probe bed (/sys/bed.g)
+
+; Preparing to start print
+G1 X100 Y-2 F10000                                      ; Go roughly where the intro line is going to go
+M190 S{param.B}                                         ; wait for bed temp
+if param.B > 80
+  echo "(II) Heat soaking, printing in 8 minutes…"
+  G4 S480                                               ; Heat soak for an extra 8 minutes for higher temps
+
+; Heating the nozzle and filament check
+M109 S{param.E}                                         ; wait for extruder temp
+M582 T8                                                 ; double check to make sure filament is loaded
+
+; Notification
+M300 S1200 P1200                                        ; Beep to inform that print is starting
+G4 S5                                                   ; Wait for 5 seconds
+
+; Intro line
+G1 Z0.5 F720                                            ; Hover above bed
+G1 E10 F90                                              ; Blob
+G1 X150 E8 F300                                         ; Intro line
+G92 E0                                                  ; Reset extruder coordinates

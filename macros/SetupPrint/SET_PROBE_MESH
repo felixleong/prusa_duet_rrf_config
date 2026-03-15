@@ -1,0 +1,52 @@
+var x_min = sensors.probes[0].offsets[0]
+var x_max = move.axes[0].max - 3                        ; Intentionally shift inwards by 3mm as probe may go slight off the print bed
+var y_min = sensors.probes[0].offsets[1]
+var y_max = move.axes[1].max - var.y_min
+
+var probe_div_x = 4
+var probe_div_y = 4
+
+var message = ""
+var mesh_csv_fn = "/sys/print_mesh.csv"
+var mesh_csv = null
+
+
+if exists(param.C)
+  ; Load the CSV string and parse it
+  echo >{var.mesh_csv_fn} param.C
+  set var.mesh_csv = fileread(var.mesh_csv_fn, 0, 4, ',')
+
+  ; Validate the CSV
+  if #var.mesh_csv < 4
+    M291 P"Insufficient parameters - Print coordinates" R"!! ERROR !! Insufficient parameters" S1
+    abort
+
+  ; X coordinates
+  if var.mesh_csv[0] < var.x_min
+    echo "WARNING!! X min - out of bounds"
+  else
+    set var.x_min = var.mesh_csv[0]
+
+  if var.mesh_csv[1] > var.x_max
+    echo "WARNING!! X max - out of bounds"
+  else
+    set var.x_max = var.mesh_csv[1]
+
+  ; Y coordinates
+  if var.mesh_csv[2] < var.y_min
+    echo "WARNING!! Y min - out of bounds"
+  else
+    set var.y_min = var.mesh_csv[2]
+
+  if var.mesh_csv[3] > var.y_max
+    echo "WARNING!! Y max - out of bounds"
+  else
+    set var.y_max = var.mesh_csv[3]
+
+; Determine probe division scale
+set var.probe_div_x = 1 + ceil((var.x_max - var.x_min) / 75)
+set var.probe_div_y = 1 + ceil((var.y_max - var.y_min) / 103)
+
+; Set probe mesh
+echo "(II) Probing mesh: X=", {var.x_min, var.x_max}, "Y=", {var.y_min, var.y_max}, "P=", {var.probe_div_x, var.probe_div_y}
+M557 X{var.x_min, var.x_max} Y{var.y_min, var.y_max} P{var.probe_div_x, var.probe_div_y}

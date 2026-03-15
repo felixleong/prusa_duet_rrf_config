@@ -1,3 +1,6 @@
+System Volume Information/
 firmware/*
 gcodes/*
 www/*
+
+*.bak

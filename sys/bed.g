@@ -18,4 +18,4 @@ if result != 0
   M300 S2500 P3000
   G4 P2000
   M300 S2500 P3000
-  abort "ERROR: Probe experienced problems -- check printer"  
+  abort "ERROR: Probe experienced problems -- check printer"

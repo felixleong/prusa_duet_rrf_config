@@ -1,0 +1,50 @@
+var message = ""
+var park_z = move.axes[2].max
+
+;---------------------------------
+; Parameter validation (mandatory)
+;---------------------------------
+if !exists(param.Z)
+  set var.message = "Insufficient parameters - Z-height"
+  M291 P{var.message} R"!! ERROR !! Insufficient parameters" S1
+  abort {var.message}
+
+;---------------------
+; Parameter validation
+;---------------------
+if param.Z + 20 < var.park_z
+  set var.park_z = param.Z + 20
+
+;------------------
+; Print End Routine
+;------------------
+; Move away and park
+G1 Z{var.park_z} F720
+G1 X{move.axes[0].max/2} Y0 F6000
+
+G4                                                                                           ; wait
+M220 S100                                                                                    ; reset speed factor
+M221 S100                                                                                    ; reset flow
+M572 D0 S0.0                                                                                 ; reset pressure advance
+M290 R0 S0                                                                                   ; reset babystep
+M557 X25:245 Y5:200 P4:3                                                                     ; reset bed mesh
+
+; Extruder shutoff
+M104 S0                                                                                      ; turn off temperature
+M107                                                                                         ; turn off fan
+
+; Heatbed cooling notification service
+M140 S43                                                                                     ; turn off heatbed
+M116 H0 S2                                                                                   ; Wait for the bed to hit 45-50C
+M144                                                                                         ; Set bed to standy
+
+; Beep twice
+M300 S1500 P1500
+G4 P2500
+M300 S1500 P1500
+
+; Bring the heat plate forward
+G1 X0 Y{move.axes[1].max} F3600
+
+M84                                                                                          ; disable motors
+; max_layer_z = [max_layer_z]

@@ -1,0 +1,15 @@
+; Load filament
+var extrudeLength = 50
+if exists(param.L)
+  set var.extrudeLength = param.L
+
+T0             ; switch to tool 0
+
+echo "Load filament - extruding " ^ {var.extrudeLength}
+
+; Extrude
+G1 E20 F120
+G1 E{var.extrudeLength * 0.55} F240
+G1 E{var.extrudeLength * 0.45} F180
+
+M300 S600 P400 ; Beep to inform
